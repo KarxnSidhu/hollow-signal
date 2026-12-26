@@ -1,0 +1,7 @@
+{
+  "name": "hollow-signal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"render": "node tools/render.cjs", "test": "node tools/smoke.cjs"},
+  "devDependencies": {"@napi-rs/canvas": "0.1.100"}
+}
