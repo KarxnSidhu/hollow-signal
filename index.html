@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollow Signal • Veltrix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06090e;color:#edece8;font:13px system-ui,sans-serif}
+main{width:min(1150px,94vw,calc((100dvh - 164px)*1.7778));min-width:min(94vw,650px);margin:auto;display:flex;flex-direction:column;justify-content:center;min-height:100dvh;padding:12px 0}
+header,footer,nav{display:flex;align-items:center;gap:18px}header,footer{justify-content:space-between}
+header{margin-bottom:15px}h1{font:normal clamp(27px,3.8vw,51px)/1 Georgia,serif;margin:0;letter-spacing:-.057em}
+h1 i{color:#9fcfff}small,output,button{font:11px 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+small,output{color:#a2b2c3}button{border:0;background:none;color:#e1e8f0;cursor:pointer;min-height:42px;padding:0 4px}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:#83dcff}
+#open{border-bottom:1px solid #486681;color:#9fd9ff}section{position:relative;overflow:hidden;background:black}
+canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair;object-fit:contain}
+nav{padding:5px 0;gap:12px}#progress{flex:1;min-width:20px;height:3px;accent-color:#8bddff;cursor:pointer}
+footer{border-top:1px solid #253041;padding-top:7px;min-height:35px;gap:8px}
+#status{font-size:12px;color:#96a6b8}#play{color:#a1e2ff;min-width:46px}
+#signature{letter-spacing:.18em;font-size:10px}
+main:fullscreen{justify-content:center;background:#000;width:100%;padding:0}
+main:fullscreen header,main:fullscreen footer{display:none}main:fullscreen canvas{height:100dvh}
+main:fullscreen nav{position:absolute;bottom:0;left:0;right:0;padding:15px;background:linear-gradient(transparent,#000d);transition:opacity .25s}
+main:fullscreen.quiet nav:not(:focus-within){opacity:0}
+@media(max-width:650px){nav{gap:5px;flex-wrap:wrap}header{margin-bottom:12px}#progress{flex-basis:calc(100% - 143px)}footer{align-items:start}#signature{white-space:nowrap}button,output{font-size:10px}}
+@media(max-height:500px){header,footer{display:none}main{width:100%;padding:0}canvas{height:calc(100dvh - 54px)}}
+</style>
+</head>
+<body>
+<main id="player">
+<header><h1>Hollow <i>Signal</i></h1><button id="open">+ Open film</button></header>
+<section><canvas id="picture" aria-label="Interactive ASCII film. Move your pointer across the letters."></canvas></section>
+<nav aria-label="Film controls">
+<button id="play">Play</button><input type="range" id="progress" min="0" step=".01" value="0" max="12" aria-label="Seek"><output id="clock">00:00</output>
+<button id="sound">Mute</button><button id="ink">Spectral</button><button id="save">Save PNG</button><button id="full">Expand</button>
+</nav>
+<footer><span id="status" role="status">Drag through the type to bend it.</span><small id="signature">Veltrix &nbsp; / &nbsp; 01</small></footer>
+<input hidden type="file" accept="video/*" id="file">
+<video hidden playsinline preload="auto" id="film"></video>
+</main>
+<script src="cues.js"></script>
+<script src="press.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
