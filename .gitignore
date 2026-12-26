@@ -1,0 +1,12 @@
+node_modules/
+*.mp4
+*.webm
+*.mov
+*.raw
+*.rgb
+*.wav
+*.mp3
+*.packed.html
+dist/
+.env*
+.DS_Store
